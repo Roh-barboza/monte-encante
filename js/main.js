@@ -21,6 +21,82 @@
     button.disabled = false;
   });
 
+  const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+  const hero = document.querySelector('.hero-stage');
+  const slides = [...hero.querySelectorAll('.hero-slide')];
+  const controls = hero.querySelector('.hero-controls');
+  const dots = [...controls.querySelectorAll('.hero-dot')];
+  const motionToggle = controls.querySelector('.hero-motion-toggle');
+  let currentSlide = 0;
+  let playHero = !motionPreference.matches;
+  let heroVisible = true;
+  let slideTimer;
+
+  function selectSlide(index) {
+    slides.forEach((slide, i) => {
+      slide.classList.toggle('is-current', i === index);
+      slide.setAttribute('aria-hidden', String(i !== index));
+      dots[i].setAttribute('aria-pressed', String(i === index));
+    });
+    currentSlide = index;
+  }
+
+  function updatePlayback() {
+    clearInterval(slideTimer);
+    const playing = playHero && heroVisible && !document.hidden;
+    hero.classList.toggle('is-playing', playing && !motionPreference.matches);
+    motionToggle.setAttribute('aria-label', playHero ? 'Pausar animação' : 'Reproduzir animação');
+    if (playing) {
+      slideTimer = setInterval(() => selectSlide((currentSlide + 1) % slides.length), 5800);
+    }
+  }
+
+  dots.forEach((dot, index) => {
+    dot.addEventListener('click', () => {
+      playHero = false;
+      selectSlide(index);
+      updatePlayback();
+    });
+  });
+
+  motionToggle.addEventListener('click', () => {
+    playHero = !playHero;
+    updatePlayback();
+  });
+
+  motionPreference.addEventListener('change', () => {
+    playHero = !motionPreference.matches;
+    updatePlayback();
+  });
+
+  document.addEventListener('visibilitychange', updatePlayback);
+  controls.hidden = false;
+  updatePlayback();
+
+  if ('IntersectionObserver' in window) {
+    const heroObserver = new IntersectionObserver(([entry]) => {
+      heroVisible = entry.isIntersecting;
+      updatePlayback();
+    }, { threshold: 0.15 });
+    heroObserver.observe(hero);
+
+    const entrances = new IntersectionObserver(entries => {
+      const entering = entries.filter(entry => entry.isIntersecting);
+      entering.forEach(({ target }, index) => {
+        entrances.unobserve(target);
+        if (motionPreference.matches) return;
+        target.animate(
+          [{ opacity: 0.35, translate: '0 22px' }, { opacity: 1, translate: '0 0' }],
+          { duration: 550, delay: Math.min(index, 4) * 45, easing: 'cubic-bezier(.2,.75,.3,1)', fill: 'backwards' }
+        );
+      });
+    }, { threshold: 0.15 });
+
+    main.querySelectorAll('.editorial-heading, .collection-card, .experience-card, .mosaic-item, .testimonials figure').forEach(element => {
+      entrances.observe(element);
+    });
+  }
+
   function track(event, params) {
     window.gtag?.('event', event, params);
   }

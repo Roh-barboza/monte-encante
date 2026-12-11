@@ -166,13 +166,22 @@
 
         <figure class="hero-stage">
           <div class="hero-stage-frame" aria-hidden="true"></div>
-          <div class="hero-image hero-image-main">
-            <img src="/images/princesas.webp" alt="Ilustração do tema Princesas em tons de rosa e champagne" width="800" height="800" fetchpriority="high">
+          <div class="hero-orbit" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="hero-image hero-image-main" id="hero-art">
+            <img class="hero-slide is-current" src="/images/princesas.webp" alt="Ilustração do tema Princesas" width="800" height="800" fetchpriority="high">
+            <img class="hero-slide" src="/images/patrulha-canina.webp" alt="Ilustração do tema Patrulha Canina" width="800" height="800" aria-hidden="true" decoding="async">
+            <img class="hero-slide" src="/images/tardezinha.webp" alt="Ilustração do tema Tardezinha" width="800" height="800" aria-hidden="true" decoding="async">
           </div>
           <div class="hero-image hero-image-secondary">
             <img src="/images/safari-baby.webp" alt="Ilustração do tema Safari Baby" width="800" height="800">
           </div>
           <figcaption class="hero-caption">Ilustrações do catálogo</figcaption>
+          <div class="hero-controls" role="group" aria-label="Apresentação dos temas" hidden>
+            <button class="hero-motion-toggle" type="button" aria-controls="hero-art" aria-label="Pausar animação"><span aria-hidden="true"></span></button>
+            <button class="hero-dot" type="button" aria-controls="hero-art" aria-label="Mostrar tema Princesas" aria-pressed="true"></button>
+            <button class="hero-dot" type="button" aria-controls="hero-art" aria-label="Mostrar tema Patrulha Canina" aria-pressed="false"></button>
+            <button class="hero-dot" type="button" aria-controls="hero-art" aria-label="Mostrar tema Tardezinha" aria-pressed="false"></button>
+          </div>
         </figure>
       </div>
     </section>
