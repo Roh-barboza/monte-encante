@@ -526,20 +526,19 @@
       </div>
       <div class="footer-center">Festas incríveis ao seu alcance.</div>
       <div class="footer-social">
-        <a href="https://instagram.com/monteencante_festas" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-        <a class="js-whatsapp-direct" href="https://wa.me/5511910604169" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+        <a href="https://instagram.com/monteencante_festas" target="_blank" rel="noopener">Instagram</a>
+        <a class="js-whatsapp-direct" href="https://wa.me/5511910604169" target="_blank" rel="noopener">WhatsApp</a>
       </div>
     </div>
   </footer>
 
-  <button class="floating-consult js-open-consult" type="button" aria-label="Consultar disponibilidade">
-    <span class="floating-icon"><i class="fa-brands fa-whatsapp"></i></span>
-    <span><small>Quer saber se sua data está livre?</small><strong>Consultar disponibilidade</strong></span>
-    <i class="fa-solid fa-chevron-up"></i>
+  <button class="floating-consult js-open-consult" type="button">
+    <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+    <strong>Consultar data</strong>
   </button>
 
   <dialog class="consult-sheet" aria-labelledby="consultTitle">
-    <button class="sheet-close" type="button" data-close-consult aria-label="Fechar consulta"><i class="fa-solid fa-xmark"></i></button>
+    <button class="sheet-close" type="button" data-close-consult aria-label="Fechar consulta"><span aria-hidden="true">×</span></button>
     <div class="sheet-logo"><img src="/images/logo-monte-encante.svg" alt=""></div>
     <span class="kicker">Consulta rápida</span>
     <h2 id="consultTitle">Consulte sua data</h2>
@@ -588,7 +587,7 @@
 
   <dialog class="collection-modal" aria-labelledby="modalTitle">
     <div class="collection-modal-card">
-      <button class="collection-modal-close" type="button" data-close-collection aria-label="Fechar detalhes"><i class="fa-solid fa-xmark"></i></button>
+      <button class="collection-modal-close" type="button" data-close-collection aria-label="Fechar detalhes"><span aria-hidden="true">×</span></button>
       <div class="collection-modal-media"><img id="modalImage" alt="" width="800" height="800"></div>
       <div class="collection-modal-content">
         <span id="modalCategory" class="kicker"></span>
@@ -604,7 +603,7 @@
   </dialog>
 
   <dialog class="lightbox" aria-label="Imagem ampliada do catálogo">
-    <button class="lightbox-close" type="button" aria-label="Fechar imagem"><i class="fa-solid fa-xmark"></i></button>
+    <button class="lightbox-close" type="button" aria-label="Fechar imagem"><span aria-hidden="true">×</span></button>
     <img alt="" width="800" height="800">
   </dialog>
 

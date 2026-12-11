@@ -99,7 +99,7 @@ p { color: var(--muted); }
 .hero-image img { width: 100%; height: 100%; object-fit: cover; }
 .hero-image-main { inset: 0 5% 9% 22%; border-radius: 50% 50% 24px 24px / 35% 35% 24px 24px; }
 .hero-image-secondary { inset: auto auto 2% 0; width: 38%; aspect-ratio: 1; border: 5px solid var(--paper); border-radius: 48% 48% 17px 17px; }
-.hero-caption { position: absolute; right: 5%; bottom: 0; font-size: .8125rem; color: var(--muted); }
+.hero-caption { position: absolute; right: 14%; bottom: 0; font-size: .8125rem; color: var(--muted); }
 
 .collections, .inspirations, .testimonials, .faq { padding-block: clamp(66px, 8vw, 105px); }
 .editorial-heading { display: grid; grid-template-columns: 1.15fr .85fr; gap: 22px 44px; align-items: end; margin-bottom: 27px; }
@@ -127,7 +127,7 @@ p { color: var(--muted); }
 .card-consult:hover, .card-details:hover { border-color: #b98e9b; }
 button.js-open-consult, .js-collection-details, .mosaic-item { display: none; }
 .js button.js-open-consult, .js .js-collection-details, .js .mosaic-item { display: revert; }
-.js .btn.js-open-consult, .js .floating-consult, .js .card-details { display: inline-flex; }
+.js .btn.js-open-consult, .js button.floating-consult, .js .card-details { display: inline-flex; }
 .collection-card-media, .mosaic-item { display: block; }
 html:not(.js) .collection-card-media, html:not(.js) .mosaic-item { display: block; pointer-events: none; }
 html:not(.js) .collection-toolbar { display: none; }
@@ -186,19 +186,17 @@ html:not(.js) .collection-toolbar { display: none; }
 .footer-grid strong { font: 700 1.6rem/1 var(--serif); }
 .footer-grid p, .footer-center { color: #eee1e5; font-size: .875rem; }
 .footer-social { display: flex; gap: 9px; justify-self: end; }
-.footer-social a { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #ffffff61; border-radius: 50%; text-decoration: none; }
+.footer-social a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 12px; border: 1px solid #ffffff61; border-radius: 999px; font-size: .875rem; text-decoration: none; }
 .footer-social a:hover { background: white; color: var(--ink); }
 
-.floating-consult { position: fixed; right: 18px; bottom: max(18px, env(safe-area-inset-bottom)); z-index: 4; align-items: center; gap: 8px; padding: 6px 14px 6px 6px; border: 0; border-radius: 999px; background: var(--rose-dark); color: white; box-shadow: var(--shadow); }
-.floating-icon { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: #175d4b; font-size: 1.25rem; }
-.floating-consult > span:nth-child(2) { display: grid; text-align: left; }
-.floating-consult small, .floating-consult > i { display: none; }
+.floating-consult { position: fixed; right: 18px; bottom: max(18px, env(safe-area-inset-bottom)); z-index: 4; align-items: center; gap: 8px; min-height: 48px; padding: 8px 17px; border: 0; border-radius: 999px; background: var(--rose-dark); color: white; box-shadow: var(--shadow); }
+.floating-consult i { font-size: 1.1rem; }
 .floating-consult strong { font-size: .875rem; }
 
 dialog { max-width: none; max-height: none; padding: 0; border: 0; background: var(--paper); color: var(--ink); box-shadow: var(--shadow); }
 dialog::backdrop { background: #291a24a6; backdrop-filter: blur(3px); }
 .consult-sheet { inset: 12px 12px 12px auto; width: min(480px, calc(100% - 24px)); margin: 0; padding: 28px; border-radius: 22px; overflow: auto; }
-.sheet-close, .collection-modal-close, .lightbox-close { position: absolute; top: 12px; right: 12px; z-index: 1; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; background: var(--paper); }
+.sheet-close, .collection-modal-close, .lightbox-close { position: absolute; top: 12px; right: 12px; z-index: 1; font-size: 1.55rem; line-height: 1; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; background: var(--paper); }
 .sheet-logo { width: 70px; overflow: hidden; margin-bottom: 15px; border-radius: 50%; }
 .consult-sheet h2, .collection-modal h2 { margin: 8px 0 13px; font-size: clamp(2.6rem, 5vw, 3.55rem); }
 .consult-sheet > p { margin-bottom: 20px; }
@@ -252,8 +250,7 @@ html:not(.js) .nav-cta { display: none; }
   .footer-grid { grid-template-columns: 1fr; justify-items: center; text-align: center; }
   .footer-social { justify-self: center; }
   .site-footer { padding-bottom: 77px; }
-  .floating-consult { right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); padding: 6px; }
-  .floating-consult > span:nth-child(2) { display: none; }
+  .floating-consult { right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); }
   .collection-modal-card { grid-template-columns: 1fr; }
   .collection-modal-media img { height: min(41dvh, 360px); }
 }
