@@ -9,8 +9,7 @@
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
   <link rel="canonical" href="https://monteencante.com.br/">
   <link rel="icon" type="image/png" href="/favicon.png">
-  <link rel="preload" as="image" href="/images/logo-monte-encante.svg">
-  <link rel="preload" as="image" href="/images/unicornio.webp">
+  <link rel="preload" as="image" href="/images/princesas.webp">
 
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://monteencante.com.br/">
@@ -18,6 +17,10 @@
   <meta property="og:description" content="Pegue e Monte em Itaberaba, Zona Norte de São Paulo. Escolha sua coleção e consulte a disponibilidade.">
   <meta property="og:image" content="https://monteencante.com.br/og-image.jpg">
   <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Monte Encante | Kits Pegue e Monte">
+  <meta name="twitter:description" content="11 temas para festas. Retirada em Itaberaba, Zona Norte de São Paulo.">
+  <meta name="twitter:image" content="https://monteencante.com.br/og-image.jpg">
 
   <script>
   !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -27,7 +30,6 @@
   (window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
   fbq('init','24775498962125054');fbq('track','PageView');
   </script>
-  <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=24775498962125054&ev=PageView&noscript=1"></noscript>
 
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-K6Y9MXZXJY"></script>
   <script>
@@ -58,15 +60,60 @@
   </script>
 
   <script type="application/ld+json">
-  {
-    "@context":"https://schema.org",
-    "@type":"FAQPage",
-    "mainEntity":[
-      {"@type":"Question","name":"O que é um kit Pegue e Monte?","acceptedAnswer":{"@type":"Answer","text":"É uma decoração organizada para você retirar, transportar e montar com praticidade no local da sua festa."}},
-      {"@type":"Question","name":"Como consultar a disponibilidade?","acceptedAnswer":{"@type":"Answer","text":"Escolha um tema, informe a data e fale com a Monte Encante pelo WhatsApp para confirmar a disponibilidade."}},
-      {"@type":"Question","name":"Onde é feita a retirada?","acceptedAnswer":{"@type":"Answer","text":"A retirada é na região de Itaberaba, Zona Norte de São Paulo. O endereço exato é confirmado no atendimento."}}
-    ]
-  }
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "O que é um kit Pegue e Monte?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "É uma decoração preparada para você retirar, transportar e montar no local da festa."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Como consulto a disponibilidade?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Escolha sua coleção e informe a data no formulário do site. Em seguida, o WhatsApp abre com as informações organizadas para a equipe confirmar a disponibilidade."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Os kits cabem no carro?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Os kits são pensados para transporte prático. Como cada composição pode variar, confirme os detalhes da coleção escolhida no atendimento."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quanto custa um kit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Os kits do catálogo vão de R$ 129 a R$ 199, conforme o tema e a quantidade de peças."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Com quanto tempo de antecedência devo reservar?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Recomendamos consultar sua data com pelo menos 7 dias de antecedência."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Onde retiro o kit?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A retirada acontece na região de Itaberaba, Zona Norte de São Paulo. O endereço exato é confirmado durante o atendimento."
+      }
+    }
+  ]
+}
   </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -76,13 +123,9 @@
   <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
-  <div class="top-note">
-    <span>Festas incríveis ao seu alcance</span>
-    <span class="top-note-dot"></span>
-    <span>Kits a partir de R$ 129</span>
-    <span class="top-note-dot"></span>
-    <span>Itaberaba • Zona Norte SP</span>
-  </div>
+  <noscript><img height="1" width="1" hidden alt="" src="https://www.facebook.com/tr?id=24775498962125054&amp;ev=PageView&amp;noscript=1"></noscript>
+  <a class="skip-link" href="#inicio">Ir para o conteúdo</a>
+  <div class="top-note">Locação de kits Pegue e Monte · Itaberaba, Zona Norte de São Paulo</div>
 
   <header class="site-header">
     <a class="brand" href="#inicio" aria-label="Monte Encante - Início">
@@ -95,166 +138,297 @@
       </span>
     </a>
 
-    <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false">
+    <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="main-nav">
       <span></span><span></span>
     </button>
 
-    <nav class="main-nav" aria-label="Navegação principal">
+    <nav id="main-nav" class="main-nav" aria-label="Navegação principal">
       <a href="#colecoes">Coleções</a>
-      <a href="#experiencia">Experiência</a>
+      <a href="#experiencia">Como funciona</a>
       <a href="#inspiracoes">Inspirações</a>
       <a href="#duvidas">Dúvidas</a>
-      <button class="nav-cta js-open-consult" type="button">Consultar data <i class="fa-solid fa-arrow-right"></i></button>
+      <button class="nav-cta js-open-consult" type="button">Consultar data</button>
     </nav>
   </header>
 
   <main>
-    <section id="inicio" class="hero">
-      <div class="hero-orb hero-orb-one"></div>
-      <div class="hero-orb hero-orb-two"></div>
-
+    <section id="inicio" class="hero" tabindex="-1">
       <div class="section-shell hero-grid">
-        <div class="hero-copy reveal">
-          <span class="kicker">Monte • Encante • Celebre</span>
-          <h1>Uma festa bonita não precisa ser <em>complicada.</em></h1>
-          <p class="hero-lead">Coleções Pegue e Monte pensadas para transformar sua comemoração com praticidade, delicadeza e uma presença que aparece em cada foto.</p>
-
+        <div class="hero-copy">
+          <span class="kicker">Decoração de festas Pegue e Monte</span>
+          <h1>Sua festa começa <em>com um tema.</em></h1>
+          <p class="hero-lead">Escolha um kit de decoração, retire em Itaberaba e monte do seu jeito. São 11 temas, com kits a partir de <strong>R$ 129</strong>.</p>
           <div class="hero-actions">
-            <a class="btn btn-luxe" href="#colecoes">Explorar coleções <i class="fa-solid fa-arrow-down"></i></a>
+            <a class="btn btn-luxe" href="#colecoes">Explorar coleções</a>
             <button class="btn btn-ghost js-open-consult" type="button">Consultar minha data</button>
           </div>
-
-          <div class="hero-microcopy">
-            <span><i class="fa-solid fa-check"></i> Retirada prática</span>
-            <span><i class="fa-solid fa-check"></i> Montagem descomplicada</span>
-            <span><i class="fa-solid fa-check"></i> Atendimento pelo WhatsApp</span>
-          </div>
         </div>
 
-        <div class="hero-stage reveal reveal-delay">
-          <div class="hero-stage-frame"></div>
-
-          <figure class="hero-image hero-image-main">
-            <img src="/images/unicornio.webp" alt="Kit Unicórnio do catálogo Monte Encante" fetchpriority="high">
-          </figure>
-
-          <figure class="hero-image hero-image-secondary">
-            <img src="/images/safari-baby.webp" alt="Kit Safari Baby do catálogo Monte Encante">
-          </figure>
-
-          <div class="hero-seal">
-            <span>A partir de</span>
-            <strong>R$129</strong>
-            <small>por kit</small>
+        <figure class="hero-stage">
+          <div class="hero-stage-frame" aria-hidden="true"></div>
+          <div class="hero-image hero-image-main">
+            <img src="/images/princesas.webp" alt="Ilustração do tema Princesas em tons de rosa e champagne" width="800" height="800" fetchpriority="high">
           </div>
-
-          <div class="hero-caption">
-            <span>Curadoria Monte Encante</span>
-            <strong>11 coleções</strong>
+          <div class="hero-image hero-image-secondary">
+            <img src="/images/safari-baby.webp" alt="Ilustração do tema Safari Baby" width="800" height="800">
           </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="signature-strip">
-      <div class="section-shell signature-grid">
-        <div><span>01</span><p><strong>Escolha</strong> uma coleção que combine com a comemoração.</p></div>
-        <div><span>02</span><p><strong>Consulte</strong> a disponibilidade para sua data.</p></div>
-        <div><span>03</span><p><strong>Retire e monte</strong> com praticidade.</p></div>
+          <figcaption class="hero-caption">Ilustrações do catálogo</figcaption>
+        </figure>
       </div>
     </section>
 
     <section id="colecoes" class="collections section-shell">
-      <div class="editorial-heading reveal">
-        <div>
-          <span class="kicker">Nossa curadoria</span>
-          <h2>Coleções para cada jeito de celebrar.</h2>
-        </div>
-        <p>Escolha por estilo, abra os detalhes e consulte a data sem sair do fluxo. O atendimento continua humano, mas o caminho até ele ficou muito mais simples.</p>
+      <div class="editorial-heading">
+        <h2 id="temas">Encontre o tema da sua festa</h2>
+        <p>Compare valores e quantidade de peças. As imagens ilustram os temas. Para confirmar a composição de um kit, fale pelo WhatsApp.</p>
       </div>
 
-      <div class="collection-toolbar reveal">
+      <div class="collection-toolbar">
         <div class="filters" role="group" aria-label="Filtrar coleções">
-          <button class="filter-btn active" type="button" data-filter="todos">Todas</button>
-          <button class="filter-btn" type="button" data-filter="bebes">Bebês</button>
-          <button class="filter-btn" type="button" data-filter="infantil">Infantil</button>
-          <button class="filter-btn" type="button" data-filter="encantados">Encantados</button>
-          <button class="filter-btn" type="button" data-filter="herois">Heróis</button>
-          <button class="filter-btn" type="button" data-filter="teen">Teen & adulto</button>
+          <button class="filter-btn active" type="button" data-filter="todos" aria-pressed="true">Todas</button>
+          <button class="filter-btn" type="button" data-filter="bebes" aria-pressed="false">Bebês</button>
+          <button class="filter-btn" type="button" data-filter="infantil" aria-pressed="false">Infantil</button>
+          <button class="filter-btn" type="button" data-filter="encantados" aria-pressed="false">Encantados</button>
+          <button class="filter-btn" type="button" data-filter="herois" aria-pressed="false">Heróis</button>
+          <button class="filter-btn" type="button" data-filter="teen" aria-pressed="false">Teen & adulto</button>
         </div>
-        <button class="text-action js-open-consult" type="button">Já sei o tema <i class="fa-solid fa-arrow-right"></i></button>
+        <p class="collection-count" id="collectionCount" role="status">11 coleções</p>
       </div>
 
-      <div id="collectionGrid" class="collection-grid" aria-live="polite"></div>
+      <div id="collectionGrid" class="collection-grid">
+        <article class="collection-card" data-category="bebes" data-description="Uma composição suave e acolhedora para aniversários e comemorações com clima delicado.">
+          <button class="collection-card-media js-collection-details" type="button" disabled aria-label="Ver detalhes de Safari Baby">
+            <img src="/images/safari-baby.webp" alt="Ilustração do tema Safari Baby" width="800" height="800" loading="lazy">
+          </button>
+          <div class="collection-card-body">
+            <p class="collection-card-type">Bebês <span aria-hidden="true">·</span> <span class="collection-pieces">20 peças</span></p>
+            <div class="collection-card-top">
+              <h3>Safari Baby</h3>
+              <strong class="collection-card-price">R$ 129</strong>
+            </div>
+            <div class="collection-card-actions">
+              <a class="card-consult js-open-consult" data-theme="safari-baby" href="https://wa.me/5511910604169">Consultar data</a>
+              <button class="card-details js-collection-details" type="button" aria-label="Mais informações sobre Safari Baby">Detalhes</button>
+            </div>
+          </div>
+        </article>
+        <article class="collection-card" data-category="bebes infantil" data-description="Um clássico em versão baby, leve e afetivo para uma celebração cheia de personalidade.">
+          <button class="collection-card-media js-collection-details" type="button" disabled aria-label="Ver detalhes de Mickey Baby">
+            <img src="/images/mickey-baby.webp" alt="Ilustração do tema Mickey Baby" width="800" height="800" loading="lazy">
+          </button>
+          <div class="collection-card-body">
+            <p class="collection-card-type">Bebês &amp; infantil <span aria-hidden="true">·</span> <span class="collection-pieces">18 peças</span></p>
+            <div class="collection-card-top">
+              <h3>Mickey Baby</h3>
+              <strong class="collection-card-price">R$ 139</strong>
+            </div>
+            <div class="collection-card-actions">
+              <a class="card-consult js-open-consult" data-theme="mickey-baby" href="https://wa.me/5511910604169">Consultar data</a>
+              <button class="card-details js-collection-details" type="button" aria-label="Mais informações sobre Mickey Baby">Detalhes</button>
+            </div>
+          </div>
+        </article>
+        <article class="collection-card" data-category="infantil herois" data-description="Cores marcantes e um tema querido para uma mesa divertida e cheia de energia.">
+          <button class="collection-card-media js-collection-details" type="button" disabled aria-label="Ver detalhes de Patrulha Canina">
+            <img src="/images/patrulha-canina.webp" alt="Ilustração do tema Patrulha Canina" width="800" height="800" loading="lazy">
+          </button>
+          <div class="collection-card-body">
+            <p class="collection-card-type">Infantil <span aria-hidden="true">·</span> <span class="collection-pieces">25 peças</span></p>
+            <div class="collection-card-top">
+              <h3>Patrulha Canina</h3>
+              <strong class="collection-card-price">R$ 179</strong>
+            </div>
+            <div class="collection-card-actions">
+              <a class="card-consult js-open-consult" data-theme="patrulha-canina" href="https://wa.me/5511910604169">Consultar data</a>
+              <button class="card-details js-collection-details" type="button" aria-label="Mais informações sobre Patrulha Canina">Detalhes</button>
+            </div>
+          </div>
+        </article>
+        <article class="collection-card" data-category="infantil" data-description="Uma coleção lúdica com presença visual forte para pequenos exploradores.">
+          <button class="collection-card-media js-collection-details" type="button" disabled aria-label="Ver detalhes de Dinossauros">
+            <img src="/images/dinossauros.webp" alt="Ilustração do tema Dinossauros" width="800" height="800" loading="lazy">
+          </button>
+          <div class="collection-card-body">
+            <p class="collection-card-type">Aventura <span aria-hidden="true">·</span> <span class="collection-pieces">22 peças</span></p>
+            <div class="collection-card-top">
+              <h3>Dinossauros</h3>
+              <strong class="collection-card-price">R$ 149</strong>
+            </div>
+            <div class="collection-card-actions">
+              <a class="card-consult js-open-consult" data-theme="dinossauros" href="https://wa.me/5511910604169">Consultar data</a>
+              <button class="card-details js-collection-details" type="button" aria-label="Mais informações sobre Dinossauros">Detalhes</button>
+            </div>
+          </div>
+        </article>
+        <article class="collection-card" data-category="infantil" data-description="Velocidade, cor e diversão em uma composição feita para fãs de quatro rodas.">
+          <button class="collection-card-media js-collection-details" type="button" disabled aria-label="Ver detalhes de Carros">
+            <img src="/images/carros.webp" alt="Ilustração do tema Carros" width="800" height="800" loading="lazy">
+          </button>
+          <div class="collection-card-body">
+            <p class="collection-card-type">Infantil <span aria-hidden="true">·</span> <span class="collection-pieces">24 peças</span></p>
+            <div class="collection-card-top">
+              <h3>Carros</h3>
+              <strong class="collection-card-price">R$ 159</strong>
+            </div>
+            <div class="collection-card-actions">
+              <a class="card-consult js-open-consult" data-theme="carros" href="https://wa.me/5511910604169">Consultar data</a>
+              <button class="card-details js-collection-details" type="button" aria-label="Mais informações sobre Carros">Detalhes</button>
+            </div>
+          </div>
+        </article>
+        <article class="collection-card" data-category="encantados infantil" data-description="Tons delicados e uma atmosfera encantada para uma festa leve, bonita e fotogênica.">
+          <button class="collection-card-media js-collection-details" type="button" disabled aria-label="Ver detalhes de Unicórnio">
+            <img src="/images/unicornio.webp" alt="Ilustração do tema Unicórnio" width="800" height="800" loading="lazy">
+          </button>
+          <div class="collection-card-body">
+            <p class="collection-card-type">Encantados <span aria-hidden="true">·</span> <span class="collection-pieces">23 peças</span></p>
+            <div class="collection-card-top">
+              <h3>Unicórnio</h3>
+              <strong class="collection-card-price">R$ 159</strong>
+            </div>
+            <div class="collection-card-actions">
+              <a class="card-consult js-open-consult" data-theme="unicornio" href="https://wa.me/5511910604169">Consultar data</a>
+              <button class="card-details js-collection-details" type="button" aria-label="Mais informações sobre Unicórnio">Detalhes</button>
+            </div>
+          </div>
+        </article>
+        <article class="collection-card" data-category="encantados infantil" data-description="Uma coleção clássica com clima de conto de fadas e presença delicada na mesa.">
+          <button class="collection-card-media js-collection-details" type="button" disabled aria-label="Ver detalhes de Princesas">
+            <img src="/images/princesas.webp" alt="Ilustração do tema Princesas" width="800" height="800" loading="lazy">
+          </button>
+          <div class="collection-card-body">
+            <p class="collection-card-type">Encantados <span aria-hidden="true">·</span> <span class="collection-pieces">26 peças</span></p>
+            <div class="collection-card-top">
+              <h3>Princesas</h3>
+              <strong class="collection-card-price">R$ 169</strong>
+            </div>
+            <div class="collection-card-actions">
+              <a class="card-consult js-open-consult" data-theme="princesas" href="https://wa.me/5511910604169">Consultar data</a>
+              <button class="card-details js-collection-details" type="button" aria-label="Mais informações sobre Princesas">Detalhes</button>
+            </div>
+          </div>
+        </article>
+        <article class="collection-card" data-category="encantados infantil" data-description="Uma leitura romântica e charmosa de um dos temas mais queridos das festas infantis.">
+          <button class="collection-card-media js-collection-details" type="button" disabled aria-label="Ver detalhes de Minnie Rosa">
+            <img src="/images/minnie-rosa.webp" alt="Ilustração do tema Minnie Rosa" width="800" height="800" loading="lazy">
+          </button>
+          <div class="collection-card-body">
+            <p class="collection-card-type">Clássicos <span aria-hidden="true">·</span> <span class="collection-pieces">21 peças</span></p>
+            <div class="collection-card-top">
+              <h3>Minnie Rosa</h3>
+              <strong class="collection-card-price">R$ 149</strong>
+            </div>
+            <div class="collection-card-actions">
+              <a class="card-consult js-open-consult" data-theme="minnie-rosa" href="https://wa.me/5511910604169">Consultar data</a>
+              <button class="card-details js-collection-details" type="button" aria-label="Mais informações sobre Minnie Rosa">Detalhes</button>
+            </div>
+          </div>
+        </article>
+        <article class="collection-card" data-category="herois infantil" data-description="Contraste, ação e um herói icônico para uma comemoração com bastante presença.">
+          <button class="collection-card-media js-collection-details" type="button" disabled aria-label="Ver detalhes de Homem-Aranha">
+            <img src="/images/homem-aranha.webp" alt="Ilustração do tema Homem-Aranha" width="800" height="800" loading="lazy">
+          </button>
+          <div class="collection-card-body">
+            <p class="collection-card-type">Heróis <span aria-hidden="true">·</span> <span class="collection-pieces">24 peças</span></p>
+            <div class="collection-card-top">
+              <h3>Homem-Aranha</h3>
+              <strong class="collection-card-price">R$ 169</strong>
+            </div>
+            <div class="collection-card-actions">
+              <a class="card-consult js-open-consult" data-theme="homem-aranha" href="https://wa.me/5511910604169">Consultar data</a>
+              <button class="card-details js-collection-details" type="button" aria-label="Mais informações sobre Homem-Aranha">Detalhes</button>
+            </div>
+          </div>
+        </article>
+        <article class="collection-card" data-category="teen" data-description="Uma opção de atmosfera mais intensa e contemporânea para festas teen e temáticas.">
+          <button class="collection-card-media js-collection-details" type="button" disabled aria-label="Ver detalhes de Stranger Things">
+            <img src="/images/stranger-things.webp" alt="Ilustração do tema Stranger Things" width="800" height="800" loading="lazy">
+          </button>
+          <div class="collection-card-body">
+            <p class="collection-card-type">Teen <span aria-hidden="true">·</span> <span class="collection-pieces">22 peças</span></p>
+            <div class="collection-card-top">
+              <h3>Stranger Things</h3>
+              <strong class="collection-card-price">R$ 199</strong>
+            </div>
+            <div class="collection-card-actions">
+              <a class="card-consult js-open-consult" data-theme="stranger-things" href="https://wa.me/5511910604169">Consultar data</a>
+              <button class="card-details js-collection-details" type="button" aria-label="Mais informações sobre Stranger Things">Detalhes</button>
+            </div>
+          </div>
+        </article>
+        <article class="collection-card" data-category="teen" data-description="Uma composição descontraída para comemorações adultas, encontros e aniversários especiais.">
+          <button class="collection-card-media js-collection-details" type="button" disabled aria-label="Ver detalhes de Tardezinha">
+            <img src="/images/tardezinha.webp" alt="Ilustração do tema Tardezinha" width="800" height="800" loading="lazy">
+          </button>
+          <div class="collection-card-body">
+            <p class="collection-card-type">Teen &amp; adulto <span aria-hidden="true">·</span> <span class="collection-pieces">20 peças</span></p>
+            <div class="collection-card-top">
+              <h3>Tardezinha</h3>
+              <strong class="collection-card-price">R$ 189</strong>
+            </div>
+            <div class="collection-card-actions">
+              <a class="card-consult js-open-consult" data-theme="tardezinha" href="https://wa.me/5511910604169">Consultar data</a>
+              <button class="card-details js-collection-details" type="button" aria-label="Mais informações sobre Tardezinha">Detalhes</button>
+            </div>
+          </div>
+        </article>
+      </div>
     </section>
 
     <section id="experiencia" class="experience">
-      <div class="section-shell experience-grid">
-        <div class="experience-copy reveal">
-          <span class="kicker kicker-light">Experiência Monte Encante</span>
-          <h2>Bonito no olhar.<br><em>Leve na rotina.</em></h2>
-          <p>O Pegue e Monte foi feito para quem quer uma festa com presença visual sem transformar a preparação em um projeto interminável.</p>
-          <button class="btn btn-light js-open-consult" type="button">Quero consultar uma data</button>
+      <div class="section-shell">
+        <div class="experience-copy">
+          <h2 id="como-funciona">Como funciona o <em>Pegue e Monte</em></h2>
+          <p>Você escolhe a decoração e monta o cenário no local da festa.</p>
         </div>
-
-        <div class="experience-cards">
-          <article class="experience-card reveal">
-            <span class="experience-index">01</span>
-            <i class="fa-solid fa-gem"></i>
-            <h3>Curadoria visual</h3>
-            <p>Temas escolhidos para criar composições marcantes e harmônicas.</p>
-          </article>
-          <article class="experience-card reveal reveal-delay">
-            <span class="experience-index">02</span>
-            <i class="fa-solid fa-car-side"></i>
-            <h3>Praticidade real</h3>
-            <p>Um formato pensado para facilitar retirada, transporte e montagem.</p>
-          </article>
-          <article class="experience-card reveal">
-            <span class="experience-index">03</span>
-            <i class="fa-brands fa-whatsapp"></i>
-            <h3>Atendimento próximo</h3>
-            <p>Você chega ao WhatsApp já com tema e data organizados para agilizar a conversa.</p>
-          </article>
-          <article class="experience-card reveal reveal-delay">
-            <span class="experience-index">04</span>
-            <i class="fa-solid fa-camera-retro"></i>
-            <h3>Feito para celebrar</h3>
-            <p>Mais atenção ao cenário, mais espaço para aproveitar o momento.</p>
-          </article>
-        </div>
+        <ol class="experience-cards">
+          <li class="experience-card">
+            <i class="fa-solid fa-heart" aria-hidden="true"></i>
+            <h3>Escolha seu tema</h3>
+            <p>Veja o valor e a quantidade de peças de cada kit no catálogo.</p>
+          </li>
+          <li class="experience-card">
+            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+            <h3>Consulte a data</h3>
+            <p>Informe a data pelo WhatsApp para confirmar a disponibilidade e combinar a retirada.</p>
+          </li>
+          <li class="experience-card">
+            <i class="fa-solid fa-car-side" aria-hidden="true"></i>
+            <h3>Retire e monte</h3>
+            <p>Busque o kit em Itaberaba, na Zona Norte de São Paulo, no horário combinado.</p>
+          </li>
+        </ol>
       </div>
     </section>
 
     <section id="inspiracoes" class="inspirations section-shell">
-      <div class="editorial-heading reveal">
+      <div class="editorial-heading">
         <div>
-          <span class="kicker">Inspirações do catálogo</span>
-          <h2>Detalhes que mudam a atmosfera.</h2>
+          <h2>Inspirações do catálogo</h2>
         </div>
-        <p>Estas são imagens das coleções atuais. Quando o acervo de festas reais estiver disponível, esta mesma galeria passa a contar histórias de celebrações verdadeiras.</p>
+        <p>Amplie as ilustrações para ver as cores e os detalhes de cada tema.</p>
       </div>
 
       <div class="mosaic">
-        <button class="mosaic-item mosaic-a reveal" type="button" data-image="/images/princesas.webp" aria-label="Ampliar coleção Princesas">
-          <img src="/images/princesas.webp" alt="Coleção Princesas" loading="lazy">
+        <button class="mosaic-item mosaic-a" type="button" disabled data-image="/images/princesas.webp" aria-label="Ampliar coleção Princesas">
+          <img src="/images/princesas.webp" alt="Ilustração do tema Princesas" loading="lazy">
           <span>Princesas</span>
         </button>
-        <button class="mosaic-item mosaic-b reveal reveal-delay" type="button" data-image="/images/patrulha-canina.webp" aria-label="Ampliar coleção Patrulha Canina">
-          <img src="/images/patrulha-canina.webp" alt="Coleção Patrulha Canina" loading="lazy">
+        <button class="mosaic-item mosaic-b" type="button" disabled data-image="/images/patrulha-canina.webp" aria-label="Ampliar coleção Patrulha Canina">
+          <img src="/images/patrulha-canina.webp" alt="Ilustração do tema Patrulha Canina" loading="lazy">
           <span>Patrulha Canina</span>
         </button>
-        <button class="mosaic-item mosaic-c reveal" type="button" data-image="/images/tardezinha.webp" aria-label="Ampliar coleção Tardezinha">
-          <img src="/images/tardezinha.webp" alt="Coleção Tardezinha" loading="lazy">
+        <button class="mosaic-item mosaic-c" type="button" disabled data-image="/images/tardezinha.webp" aria-label="Ampliar coleção Tardezinha">
+          <img src="/images/tardezinha.webp" alt="Ilustração do tema Tardezinha" loading="lazy">
           <span>Tardezinha</span>
         </button>
-        <button class="mosaic-item mosaic-d reveal reveal-delay" type="button" data-image="/images/homem-aranha.webp" aria-label="Ampliar coleção Homem-Aranha">
-          <img src="/images/homem-aranha.webp" alt="Coleção Homem-Aranha" loading="lazy">
+        <button class="mosaic-item mosaic-d" type="button" disabled data-image="/images/homem-aranha.webp" aria-label="Ampliar coleção Homem-Aranha">
+          <img src="/images/homem-aranha.webp" alt="Ilustração do tema Homem-Aranha" loading="lazy">
           <span>Homem-Aranha</span>
         </button>
       </div>
 
-      <a class="instagram-line reveal" href="https://instagram.com/monteencante_festas" target="_blank" rel="noopener">
+      <a class="instagram-line" href="https://instagram.com/monteencante_festas" target="_blank" rel="noopener">
         <span class="instagram-round"><i class="fa-brands fa-instagram"></i></span>
         <span class="instagram-copy"><small>Siga para acompanhar novas inspirações</small><strong>@monteencante_festas</strong></span>
         <i class="fa-solid fa-arrow-up-right-from-square"></i>
@@ -263,56 +437,81 @@
 
     <section class="location-editorial">
       <div class="section-shell location-editorial-grid">
-        <div class="location-number reveal">SP</div>
-        <div class="location-copy reveal reveal-delay">
+        <i class="location-icon fa-solid fa-location-dot" aria-hidden="true"></i>
+        <div class="location-copy">
           <span class="kicker">Retirada em São Paulo</span>
           <h2>Itaberaba, Zona Norte.</h2>
           <p>Endereço exato e horários são confirmados durante o atendimento para sua reserva.</p>
         </div>
-        <button class="round-action js-open-consult reveal" type="button" aria-label="Consultar retirada">
-          <i class="fa-solid fa-arrow-right"></i>
-        </button>
+        <div class="location-actions">
+          <a class="btn btn-ghost js-whatsapp-direct" href="https://wa.me/5511910604169" target="_blank" rel="noopener">Falar sobre a retirada</a>
+          <a class="text-action" href="https://www.google.com/maps/search/Itaberaba,+São+Paulo" target="_blank" rel="noopener">Ver a região no mapa</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="depoimentos" class="testimonials section-shell">
+      <h2>O que as famílias contam</h2>
+      <div class="testimonials-grid">
+        <figure>
+          <blockquote>“Chegou tudo certinho no carro, montei em menos de 1 hora seguindo as fotos. O Safari Baby ficou lindo no chá da minha filha!”</blockquote>
+          <figcaption>Ana Paula, mãe da Sofia</figcaption>
+        </figure>
+        <figure>
+          <blockquote>“Patrulha Canina foi a maior alegria do aniversário do meu filho. Kit completo e preço justo, melhor que buffets caros.”</blockquote>
+          <figcaption>Juliana R., mãe do Miguel</figcaption>
+        </figure>
+        <figure>
+          <blockquote>“Unicórnio maravilhoso! As meninas amaram. Cabe tudo num carro compacto, super prático.”</blockquote>
+          <figcaption>Fernanda S., mãe da Alice</figcaption>
+        </figure>
       </div>
     </section>
 
     <section id="duvidas" class="faq section-shell">
       <div class="faq-layout">
-        <div class="faq-intro reveal">
-          <span class="kicker">Antes de celebrar</span>
-          <h2>Dúvidas simples.<br>Respostas diretas.</h2>
-          <p>Se ainda faltar alguma informação, o WhatsApp fica a um toque de distância.</p>
-          <button class="text-action js-open-consult" type="button">Falar com a Monte Encante <i class="fa-solid fa-arrow-right"></i></button>
+        <div class="faq-intro">
+          <h2>Perguntas frequentes</h2>
+          <a class="text-action js-whatsapp-direct" href="https://wa.me/5511910604169" target="_blank" rel="noopener">Falar com a Monte Encante</a>
         </div>
 
-        <div class="faq-list reveal reveal-delay">
-          <article class="faq-item">
-            <button class="faq-question" type="button" aria-expanded="false"><span>O que é um kit Pegue e Monte?</span><i class="fa-solid fa-plus"></i></button>
-            <div class="faq-answer"><p>É uma decoração preparada para você retirar, transportar e montar no local da festa. A proposta é unir praticidade, economia e um resultado bonito.</p></div>
-          </article>
-          <article class="faq-item">
-            <button class="faq-question" type="button" aria-expanded="false"><span>Como consulto a disponibilidade?</span><i class="fa-solid fa-plus"></i></button>
+        <div class="faq-list">
+          <details class="faq-item" name="perguntas">
+            <summary class="faq-question">O que é um kit Pegue e Monte?</summary>
+            <div class="faq-answer"><p>É uma decoração preparada para você retirar, transportar e montar no local da festa.</p></div>
+          </details>
+          <details class="faq-item" name="perguntas">
+            <summary class="faq-question">Como consulto a disponibilidade?</summary>
             <div class="faq-answer"><p>Escolha sua coleção e informe a data no formulário do site. Em seguida, o WhatsApp abre com as informações organizadas para a equipe confirmar a disponibilidade.</p></div>
-          </article>
-          <article class="faq-item">
-            <button class="faq-question" type="button" aria-expanded="false"><span>Os kits cabem no carro?</span><i class="fa-solid fa-plus"></i></button>
+          </details>
+          <details class="faq-item" name="perguntas">
+            <summary class="faq-question">Os kits cabem no carro?</summary>
             <div class="faq-answer"><p>Os kits são pensados para transporte prático. Como cada composição pode variar, confirme os detalhes da coleção escolhida no atendimento.</p></div>
-          </article>
-          <article class="faq-item">
-            <button class="faq-question" type="button" aria-expanded="false"><span>Onde retiro o kit?</span><i class="fa-solid fa-plus"></i></button>
+          </details>
+          <details class="faq-item" name="perguntas">
+            <summary class="faq-question">Quanto custa um kit?</summary>
+            <div class="faq-answer"><p>Os kits do catálogo vão de R$ 129 a R$ 199, conforme o tema e a quantidade de peças.</p></div>
+          </details>
+          <details class="faq-item" name="perguntas">
+            <summary class="faq-question">Com quanto tempo de antecedência devo reservar?</summary>
+            <div class="faq-answer"><p>Recomendamos consultar sua data com pelo menos 7 dias de antecedência.</p></div>
+          </details>
+          <details class="faq-item" name="perguntas">
+            <summary class="faq-question">Onde retiro o kit?</summary>
             <div class="faq-answer"><p>A retirada acontece na região de Itaberaba, Zona Norte de São Paulo. O endereço exato é confirmado durante o atendimento.</p></div>
-          </article>
+          </details>
         </div>
       </div>
     </section>
 
     <section class="closing">
       <div class="section-shell closing-grid">
-        <div class="closing-mark reveal">
+        <div class="closing-mark">
           <img src="/images/logo-monte-encante.svg" alt="Monte Encante - Pegue e Monte" loading="lazy">
         </div>
-        <div class="closing-copy reveal reveal-delay">
-          <span class="kicker kicker-light">Sua próxima celebração começa aqui</span>
-          <h2>Escolha o tema.<br><em>A gente cuida do próximo passo.</em></h2>
+        <div class="closing-copy">
+          <h2>Já tem data para a festa?</h2>
+          <p>Consulte a disponibilidade do seu tema pelo WhatsApp.</p>
           <button class="btn btn-light js-open-consult" type="button"><i class="fa-brands fa-whatsapp"></i> Consultar minha data</button>
         </div>
       </div>
@@ -333,19 +532,18 @@
     </div>
   </footer>
 
-  <button class="floating-consult js-open-consult" type="button">
+  <button class="floating-consult js-open-consult" type="button" aria-label="Consultar disponibilidade">
     <span class="floating-icon"><i class="fa-brands fa-whatsapp"></i></span>
     <span><small>Quer saber se sua data está livre?</small><strong>Consultar disponibilidade</strong></span>
     <i class="fa-solid fa-chevron-up"></i>
   </button>
 
-  <div class="sheet-backdrop" data-close-consult></div>
-  <aside class="consult-sheet" aria-hidden="true" aria-labelledby="consultTitle">
+  <dialog class="consult-sheet" aria-labelledby="consultTitle">
     <button class="sheet-close" type="button" data-close-consult aria-label="Fechar consulta"><i class="fa-solid fa-xmark"></i></button>
     <div class="sheet-logo"><img src="/images/logo-monte-encante.svg" alt=""></div>
     <span class="kicker">Consulta rápida</span>
-    <h2 id="consultTitle">Vamos encontrar a coleção para sua data.</h2>
-    <p>Preencha só o essencial. Depois, o WhatsApp abre com tudo organizado para você.</p>
+    <h2 id="consultTitle">Consulte sua data</h2>
+    <p>Abra uma conversa com o tema e a data da festa preenchidos.</p>
 
     <form id="consultForm" class="consult-form">
       <label>
@@ -362,6 +560,18 @@
           <span>Coleção</span>
           <select id="consultTheme" name="theme" required>
             <option value="">Escolher</option>
+            <option value="safari-baby">Safari Baby</option>
+            <option value="mickey-baby">Mickey Baby</option>
+            <option value="patrulha-canina">Patrulha Canina</option>
+            <option value="dinossauros">Dinossauros</option>
+            <option value="carros">Carros</option>
+            <option value="unicornio">Unicórnio</option>
+            <option value="princesas">Princesas</option>
+            <option value="minnie-rosa">Minnie Rosa</option>
+            <option value="homem-aranha">Homem-Aranha</option>
+            <option value="stranger-things">Stranger Things</option>
+            <option value="tardezinha">Tardezinha</option>
+            <option value="a-definir">Ainda estou escolhendo</option>
           </select>
         </label>
       </div>
@@ -372,15 +582,14 @@
       </label>
 
       <button class="btn btn-luxe btn-full" type="submit"><i class="fa-brands fa-whatsapp"></i> Continuar no WhatsApp</button>
-      <small class="form-note">Nenhuma reserva é confirmada automaticamente. A equipe confirma disponibilidade e detalhes pelo WhatsApp.</small>
+      <small class="form-note">A confirmação da reserva é feita pela equipe no WhatsApp.</small>
     </form>
-  </aside>
+  </dialog>
 
-  <div class="collection-modal" aria-hidden="true">
-    <div class="collection-modal-backdrop" data-close-collection></div>
+  <dialog class="collection-modal" aria-labelledby="modalTitle">
     <div class="collection-modal-card">
       <button class="collection-modal-close" type="button" data-close-collection aria-label="Fechar detalhes"><i class="fa-solid fa-xmark"></i></button>
-      <div class="collection-modal-media"><img id="modalImage" src="" alt=""></div>
+      <div class="collection-modal-media"><img id="modalImage" alt="" width="800" height="800"></div>
       <div class="collection-modal-content">
         <span id="modalCategory" class="kicker"></span>
         <h2 id="modalTitle"></h2>
@@ -392,13 +601,14 @@
         <button id="modalConsult" class="btn btn-luxe btn-full" type="button">Consultar esta coleção</button>
       </div>
     </div>
-  </div>
+  </dialog>
 
-  <div class="lightbox" aria-hidden="true">
+  <dialog class="lightbox" aria-label="Imagem ampliada do catálogo">
     <button class="lightbox-close" type="button" aria-label="Fechar imagem"><i class="fa-solid fa-xmark"></i></button>
-    <img src="" alt="Imagem ampliada do catálogo Monte Encante">
-  </div>
+    <img alt="" width="800" height="800">
+  </dialog>
 
+  <noscript><p class="no-script-note">Consulte temas e datas pelo <a href="https://wa.me/5511910604169">WhatsApp</a>.</p></noscript>
   <script src="/js/main.js"></script>
 </body>
 </html>

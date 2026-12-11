@@ -1,308 +1,189 @@
-(function(){
+(() => {
   'use strict';
 
-  const WHATSAPP = '5511910604169';
-
-  const collections = [
-    {name:'Safari Baby', category:'bebes', label:'Bebês', price:'R$129', pieces:'20 peças', image:'/images/safari-baby.webp', description:'Uma composição suave e acolhedora para aniversários e comemorações com clima delicado.'},
-    {name:'Mickey Baby', category:'bebes infantil', label:'Bebês & infantil', price:'R$139', pieces:'18 peças', image:'/images/mickey-baby.webp', description:'Um clássico em versão baby, leve e afetivo para uma celebração cheia de personalidade.'},
-    {name:'Patrulha Canina', category:'infantil herois', label:'Infantil', price:'R$179', pieces:'25 peças', image:'/images/patrulha-canina.webp', description:'Cores marcantes e um tema querido para uma mesa divertida e cheia de energia.'},
-    {name:'Dinossauros', category:'infantil', label:'Aventura', price:'R$149', pieces:'22 peças', image:'/images/dinossauros.webp', description:'Uma coleção lúdica com presença visual forte para pequenos exploradores.'},
-    {name:'Carros', category:'infantil', label:'Infantil', price:'R$159', pieces:'24 peças', image:'/images/carros.webp', description:'Velocidade, cor e diversão em uma composição feita para fãs de quatro rodas.'},
-    {name:'Unicórnio', category:'encantados infantil', label:'Encantados', price:'R$159', pieces:'23 peças', image:'/images/unicornio.webp', description:'Tons delicados e uma atmosfera encantada para uma festa leve, bonita e fotogênica.'},
-    {name:'Princesas', category:'encantados infantil', label:'Encantados', price:'R$169', pieces:'26 peças', image:'/images/princesas.webp', description:'Uma coleção clássica com clima de conto de fadas e presença delicada na mesa.'},
-    {name:'Minnie Rosa', category:'encantados infantil', label:'Clássicos', price:'R$149', pieces:'21 peças', image:'/images/minnie-rosa.webp', description:'Uma leitura romântica e charmosa de um dos temas mais queridos das festas infantis.'},
-    {name:'Homem-Aranha', category:'herois infantil', label:'Heróis', price:'R$169', pieces:'24 peças', image:'/images/homem-aranha.webp', description:'Contraste, ação e um herói icônico para uma comemoração com bastante presença.'},
-    {name:'Stranger Things', category:'teen', label:'Teen', price:'R$199', pieces:'22 peças', image:'/images/stranger-things.webp', description:'Uma opção de atmosfera mais intensa e contemporânea para festas teen e temáticas.'},
-    {name:'Tardezinha', category:'teen', label:'Teen & adulto', price:'R$189', pieces:'20 peças', image:'/images/tardezinha.webp', description:'Uma composição descontraída para comemorações adultas, encontros e aniversários especiais.'}
-  ];
-
-  const track = (name, params={}) => {
-    try { gtag('event', name, params); } catch(e) {}
-  };
-
-  const trackMeta = (name) => {
-    try { fbq('track', name); } catch(e) {}
-  };
-
-  const grid = document.querySelector('#collectionGrid');
-  const themeSelect = document.querySelector('#consultTheme');
-
-  const cardTemplate = (item, index) => `
-    <article class="collection-card reveal" data-category="${item.category}" data-index="${index}">
-      <div class="collection-card-media">
-        <img src="${item.image}" alt="Coleção ${item.name} da Monte Encante" loading="lazy">
-        <span class="card-badge">${index === 2 ? 'Mais procurado' : index === 5 ? 'Queridinho' : item.price}</span>
-        <button class="card-quick js-collection-details" type="button" data-index="${index}" aria-label="Ver detalhes de ${item.name}">
-          <i class="fa-solid fa-arrow-up-right-from-square"></i>
-        </button>
-      </div>
-      <div class="collection-card-body">
-        <span class="collection-card-type">${item.label} • ${item.pieces}</span>
-        <div class="collection-card-top">
-          <h3>${item.name}</h3>
-          <span class="collection-card-price">a partir de <strong>${item.price}</strong></span>
-        </div>
-        <div class="collection-card-actions">
-          <button class="card-consult js-card-consult" type="button" data-theme="${item.name}">Consultar data</button>
-          <button class="card-details js-collection-details" type="button" data-index="${index}" aria-label="Mais informações sobre ${item.name}">
-            <i class="fa-solid fa-plus"></i>
-          </button>
-        </div>
-      </div>
-    </article>`;
-
-  if(grid){
-    grid.innerHTML = collections.map(cardTemplate).join('');
-  }
-
-  if(themeSelect){
-    themeSelect.insertAdjacentHTML('beforeend', collections.map(item => `<option value="${item.name}">${item.name}</option>`).join(''));
-  }
-
-  const menuToggle = document.querySelector('.menu-toggle');
+  const main = document.querySelector('main');
   const nav = document.querySelector('.main-nav');
+  const menu = document.querySelector('.menu-toggle');
+  const cards = [...document.querySelectorAll('.collection-card')];
+  const filters = [...document.querySelectorAll('.filter-btn')];
+  const count = document.querySelector('#collectionCount');
+  const consult = document.querySelector('.consult-sheet');
+  const collection = document.querySelector('.collection-modal');
+  const lightbox = document.querySelector('.lightbox');
+  const form = document.querySelector('#consultForm');
+  const theme = form.elements.theme;
+  const dateInput = form.elements.date;
+  const modalConsult = document.querySelector('#modalConsult');
+  let returnFocus;
 
-  if(menuToggle && nav){
-    menuToggle.addEventListener('click', () => {
-      const open = nav.classList.toggle('open');
-      menuToggle.setAttribute('aria-expanded', String(open));
-    });
+  document.documentElement.classList.add('js');
+  document.querySelectorAll('.collection-card-media, .mosaic-item').forEach(button => {
+    button.disabled = false;
+  });
 
-    nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-      nav.classList.remove('open');
-      menuToggle.setAttribute('aria-expanded','false');
-    }));
+  function track(event, params) {
+    window.gtag?.('event', event, params);
   }
 
-  const sheet = document.querySelector('.consult-sheet');
-  const openConsult = (theme='') => {
-    if(themeSelect && theme) themeSelect.value = theme;
-    document.body.classList.add('sheet-open');
-    if(sheet) sheet.setAttribute('aria-hidden','false');
-    window.setTimeout(() => document.querySelector('#consultName')?.focus(), 280);
-    track('abrir_consulta', { tema: theme || 'nao_informado' });
-  };
+  function trackContact(themeName) {
+    track('clique_whatsapp', { theme: themeName || 'geral' });
+    window.fbq?.('track', 'Contact');
+  }
 
-  const closeConsult = () => {
-    document.body.classList.remove('sheet-open');
-    if(sheet) sheet.setAttribute('aria-hidden','true');
-  };
+  function setMenu(open) {
+    menu.setAttribute('aria-expanded', String(open));
+    menu.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+    nav.classList.toggle('open', open);
+  }
 
-  document.addEventListener('click', e => {
-    const opener = e.target.closest('.js-open-consult');
-    if(opener){
-      openConsult(opener.dataset.theme || '');
-      return;
-    }
+  function showDialog(dialog, trigger, initialFocus) {
+    returnFocus = trigger;
+    dialog.showModal();
+    document.body.classList.add('dialog-open');
+    initialFocus.focus({ preventScroll: true });
+  }
 
-    const cardConsult = e.target.closest('.js-card-consult');
-    if(cardConsult){
-      openConsult(cardConsult.dataset.theme || '');
-      return;
-    }
+  function localDate() {
+    const now = new Date();
+    return new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  }
 
-    if(e.target.closest('[data-close-consult]')){
-      closeConsult();
+  function openConsult(trigger, selectedTheme = '') {
+    dateInput.min = localDate();
+    if (selectedTheme) theme.value = selectedTheme;
+    const firstField = matchMedia('(pointer: coarse)').matches
+      ? consult.querySelector('[data-close-consult]')
+      : form.elements.name;
+
+    showDialog(consult, trigger, firstField);
+    track('abrir_consulta', { tema: selectedTheme ? theme.selectedOptions[0].text : 'nao_informado' });
+  }
+
+  function openCollection(card, trigger) {
+    const title = card.querySelector('h3').textContent;
+    const image = card.querySelector('img');
+    const enlarged = document.querySelector('#modalImage');
+    enlarged.src = image.getAttribute('src');
+    enlarged.alt = image.alt;
+    document.querySelector('#modalTitle').textContent = title;
+    document.querySelector('#modalCategory').textContent = card.querySelector('.collection-card-type').firstChild.textContent.trim();
+    document.querySelector('#modalDescription').textContent = card.dataset.description;
+    document.querySelector('#modalPrice').textContent = card.querySelector('.collection-card-price').textContent;
+    document.querySelector('#modalPieces').textContent = card.querySelector('.collection-pieces').textContent;
+    modalConsult.dataset.theme = card.querySelector('[data-theme]').dataset.theme;
+    showDialog(collection, trigger, collection.querySelector('[data-close-collection]'));
+    track('abrir_detalhe_colecao', { tema: title });
+  }
+
+  menu.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && nav.classList.contains('open')) {
+      setMenu(false);
+      menu.focus();
     }
   });
 
-  document.querySelector('#consultForm')?.addEventListener('submit', e => {
-    e.preventDefault();
+  [consult, collection, lightbox].forEach(dialog => {
+    dialog.addEventListener('click', event => {
+      const bounds = dialog.getBoundingClientRect();
+      const outside = event.target === dialog && (
+        event.clientX < bounds.left || event.clientX > bounds.right ||
+        event.clientY < bounds.top || event.clientY > bounds.bottom
+      );
+      if (outside || event.target.closest('[data-close-consult], [data-close-collection], .lightbox-close')) {
+        dialog.close();
+      }
+    });
+    dialog.addEventListener('close', () => {
+      if (document.querySelector('dialog[open]')) return;
+      document.body.classList.remove('dialog-open');
+      returnFocus?.focus({ preventScroll: true });
+    });
+  });
 
-    const name = document.querySelector('#consultName')?.value.trim() || '';
-    const dateValue = document.querySelector('#consultDate')?.value || '';
-    const theme = document.querySelector('#consultTheme')?.value || '';
-    const region = document.querySelector('#consultRegion')?.value.trim() || '';
+  document.addEventListener('click', event => {
+    const trigger = event.target.closest('.js-open-consult, .js-collection-details, .mosaic-item, .js-whatsapp-direct');
+    const inNav = event.target.closest('.main-nav a, .main-nav button');
+    const navWasOpen = inNav && nav.classList.contains('open');
+    if (navWasOpen) setMenu(false);
+    if (!trigger) return;
 
-    if(!name || !dateValue || !theme) return;
+    if (trigger.matches('.js-open-consult')) {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      openConsult(navWasOpen ? menu : trigger, trigger.dataset.theme);
+    } else if (trigger.matches('.js-collection-details')) {
+      openCollection(trigger.closest('.collection-card'), trigger);
+    } else if (trigger.matches('.mosaic-item')) {
+      const image = lightbox.querySelector('img');
+      image.src = trigger.dataset.image;
+      image.alt = trigger.querySelector('img').alt;
+      showDialog(lightbox, trigger, lightbox.querySelector('button'));
+      track('abrir_inspiracao', { imagem: trigger.dataset.image });
+    } else {
+      track('clique_whatsapp_direto');
+      trackContact();
+    }
+  });
 
-    const date = new Date(dateValue + 'T12:00:00');
-    const formattedDate = new Intl.DateTimeFormat('pt-BR').format(date);
+  modalConsult.addEventListener('click', () => {
+    collection.close();
+    openConsult(returnFocus, modalConsult.dataset.theme);
+  });
 
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const name = form.elements.name.value.trim();
+    const region = form.elements.region.value.trim();
+    if (!name) {
+      form.elements.name.setCustomValidity('Informe seu nome.');
+      form.elements.name.reportValidity();
+      return;
+    }
+
+    const formattedDate = new Intl.DateTimeFormat('pt-BR').format(new Date(dateInput.value + 'T12:00:00'));
+    const themeName = theme.selectedOptions[0].text;
     const lines = [
       'Olá! Vi o site da Monte Encante e quero consultar uma data.',
       '',
-      `Nome: ${name}`,
-      `Data da festa: ${formattedDate}`,
-      `Coleção: ${theme}`,
-      region ? `Bairro/região: ${region}` : '',
-      '',
-      'Poderiam verificar a disponibilidade para mim?'
-    ].filter(Boolean);
+      'Nome: ' + name,
+      'Data da festa: ' + formattedDate,
+      'Tema: ' + themeName
+    ];
+    if (region) lines.push('Bairro/região: ' + region);
+    lines.push('', 'Podem verificar a disponibilidade?');
+    const url = 'https://wa.me/5511910604169?text=' + encodeURIComponent(lines.join('\n'));
 
-    const url = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(lines.join('\n'))}`;
-
-    track('enviar_consulta_whatsapp', { tema:theme, data_festa:dateValue });
-    trackMeta('Contact');
-    window.open(url,'_blank','noopener');
+    track('enviar_consulta_whatsapp', { tema: themeName });
+    trackContact(themeName);
+    window.location.assign(url);
   });
 
-  const dateInput = document.querySelector('#consultDate');
-  if(dateInput){
-    const now = new Date();
-    const localDate = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0,10);
-    dateInput.min = localDate;
-  }
+  form.elements.name.addEventListener('input', event => event.target.setCustomValidity(''));
 
-  const filterButtons = document.querySelectorAll('.filter-btn');
-  const getCards = () => document.querySelectorAll('.collection-card');
-
-  filterButtons.forEach(button => {
+  filters.forEach(button => {
     button.addEventListener('click', () => {
-      const filter = button.dataset.filter;
-
-      filterButtons.forEach(btn => btn.classList.remove('active'));
-      button.classList.add('active');
-
-      getCards().forEach(card => {
-        const categories = (card.dataset.category || '').split(' ');
-        card.hidden = filter !== 'todos' && !categories.includes(filter);
+      const category = button.dataset.filter;
+      let visible = 0;
+      filters.forEach(filter => filter.setAttribute('aria-pressed', String(filter === button)));
+      cards.forEach(card => {
+        card.hidden = category !== 'todos' && !card.dataset.category.split(' ').includes(category);
+        if (!card.hidden) visible++;
       });
-
-      track('filtro_colecao', { categoria:filter });
+      count.textContent = visible === 1 ? '1 coleção' : visible + ' coleções';
+      track('filtro_colecao', { categoria: category });
     });
   });
 
-  const modal = document.querySelector('.collection-modal');
-  const modalImage = document.querySelector('#modalImage');
-  const modalCategory = document.querySelector('#modalCategory');
-  const modalTitle = document.querySelector('#modalTitle');
-  const modalDescription = document.querySelector('#modalDescription');
-  const modalPrice = document.querySelector('#modalPrice');
-  const modalPieces = document.querySelector('#modalPieces');
-  const modalConsult = document.querySelector('#modalConsult');
-  let activeCollection = '';
-
-  const openCollection = index => {
-    const item = collections[Number(index)];
-    if(!item || !modal) return;
-
-    activeCollection = item.name;
-    modalImage.src = item.image;
-    modalImage.alt = `Coleção ${item.name}`;
-    modalCategory.textContent = item.label;
-    modalTitle.textContent = item.name;
-    modalDescription.textContent = item.description;
-    modalPrice.textContent = item.price;
-    modalPieces.textContent = item.pieces;
-
-    modal.classList.add('open');
-    modal.setAttribute('aria-hidden','false');
-    document.body.style.overflow = 'hidden';
-    track('abrir_detalhe_colecao', { tema:item.name });
-  };
-
-  const closeCollection = () => {
-    if(!modal) return;
-    modal.classList.remove('open');
-    modal.setAttribute('aria-hidden','true');
-    document.body.style.overflow = '';
-  };
-
-  document.addEventListener('click', e => {
-    const details = e.target.closest('.js-collection-details');
-    if(details){
-      openCollection(details.dataset.index);
-      return;
-    }
-
-    if(e.target.closest('[data-close-collection]')){
-      closeCollection();
-    }
-  });
-
-  modalConsult?.addEventListener('click', () => {
-    closeCollection();
-    openConsult(activeCollection);
-  });
-
-  document.querySelectorAll('.faq-question').forEach(button => {
-    button.addEventListener('click', () => {
-      const item = button.closest('.faq-item');
-      const answer = item.querySelector('.faq-answer');
-      const open = button.getAttribute('aria-expanded') === 'true';
-
-      document.querySelectorAll('.faq-question').forEach(other => {
-        if(other !== button){
-          other.setAttribute('aria-expanded','false');
-          const otherAnswer = other.closest('.faq-item')?.querySelector('.faq-answer');
-          if(otherAnswer) otherAnswer.style.maxHeight = null;
-        }
-      });
-
-      button.setAttribute('aria-expanded',String(!open));
-      answer.style.maxHeight = open ? null : answer.scrollHeight + 'px';
-    });
-  });
-
-  const lightbox = document.querySelector('.lightbox');
-  const lightboxImg = lightbox?.querySelector('img');
-  const closeLightbox = () => {
-    if(!lightbox) return;
-    lightbox.classList.remove('open');
-    lightbox.setAttribute('aria-hidden','true');
-    document.body.style.overflow='';
-  };
-
-  document.querySelectorAll('.mosaic-item').forEach(item => {
-    item.addEventListener('click', () => {
-      if(!lightbox || !lightboxImg) return;
-      lightboxImg.src = item.dataset.image;
-      lightboxImg.alt = item.querySelector('img')?.alt || 'Imagem ampliada do catálogo Monte Encante';
-      lightbox.classList.add('open');
-      lightbox.setAttribute('aria-hidden','false');
-      document.body.style.overflow='hidden';
-      track('abrir_inspiracao', { imagem:item.dataset.image });
-    });
-  });
-
-  document.querySelector('.lightbox-close')?.addEventListener('click',closeLightbox);
-  lightbox?.addEventListener('click',e => {
-    if(e.target === lightbox) closeLightbox();
-  });
-
-  document.querySelectorAll('.js-whatsapp-direct').forEach(link => {
-    link.addEventListener('click', () => {
-      track('clique_whatsapp_direto');
-      trackMeta('Contact');
-    });
-  });
-
-  document.addEventListener('keydown', e => {
-    if(e.key === 'Escape'){
-      closeConsult();
-      closeCollection();
-      closeLightbox();
-    }
-  });
-
-  if('IntersectionObserver' in window){
-    const revealObserver = new IntersectionObserver(entries => {
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
-        if(entry.isIntersecting){
-          entry.target.classList.add('in-view');
-          revealObserver.unobserve(entry.target);
+        if (entry.isIntersecting) {
+          track('visualizar_secao', { secao: entry.target.id });
+          observer.unobserve(entry.target);
         }
       });
-    }, {threshold:.12,rootMargin:'0px 0px -30px'});
-
-    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
-
-    const sectionObserver = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if(entry.isIntersecting){
-          track('visualizar_secao', { secao:entry.target.id });
-          sectionObserver.unobserve(entry.target);
-        }
-      });
-    }, {threshold:.3});
-
-    ['colecoes','experiencia','inspiracoes','duvidas'].forEach(id => {
-      const el = document.getElementById(id);
-      if(el) sectionObserver.observe(el);
-    });
-  } else {
-    document.querySelectorAll('.reveal').forEach(el => el.classList.add('in-view'));
+    }, { threshold: 0.25 });
+    main.querySelectorAll('section[id]').forEach(section => observer.observe(section));
   }
 })();
